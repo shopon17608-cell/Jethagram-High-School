@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 800" role="img" aria-labelledby="t d">
+<title id="t">আমাদের বিদ্যালয়</title><desc id="d">Illustrated front view of the school building</desc>
+<defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#bfe8ff"/><stop offset="1" stop-color="#f5fbff"/></linearGradient></defs>
+<rect width="1400" height="800" fill="url(#bg)"/>
+<g>
+        <rect x="170" y="210" width="1060" height="450" rx="22" fill="#fff4dc" stroke="#d9c49b" stroke-width="10"/>
+        <path d="M120 235 L700 65 L1280 235Z" fill="#23649d" stroke="#17466f" stroke-width="10"/>
+        <rect x="615" y="440" width="170" height="220" rx="8" fill="#28649a"/>
+        <g fill="#a8def8" stroke="#28649a" stroke-width="10"><rect x="250" y="315" width="170" height="135"/><rect x="480" y="315" width="100" height="135"/><rect x="820" y="315" width="100" height="135"/><rect x="980" y="315" width="170" height="135"/></g>
+        <g fill="#74bd83"><path d="M0 660 Q300 590 600 665 T1200 650 T1400 650 V800H0Z"/></g>
+        <g fill="#fff"><ellipse cx="270" cy="130" rx="80" ry="25"/><circle cx="250" cy="112" r="35"/><circle cx="300" cy="110" r="38"/></g>
+        <path d="M700 70V20" stroke="#344b61" stroke-width="8"/><path d="M707 25Q760 8 810 30V72Q760 50 707 75Z" fill="#168b55"><animate attributeName="d" dur="3s" repeatCount="indefinite" values="M707 25Q760 8 810 30V72Q760 50 707 75Z;M707 25Q760 45 810 18V60Q760 83 707 75Z;M707 25Q760 8 810 30V72Q760 50 707 75Z"/></path>
+        </g>
+<g fill="#fff" opacity=".95" font-family="Arial,sans-serif" text-anchor="middle">
+<rect x="360" y="710" width="680" height="58" rx="20" fill="#123e67" opacity=".88"/>
+<text x="700" y="748" font-size="26" font-weight="bold">আমাদের বিদ্যালয়</text>
+</g>
+<g opacity=".7"><circle cx="90" cy="250" r="5" fill="#fff"><animate attributeName="cy" values="250;225;250" dur="3s" repeatCount="indefinite"/></circle><circle cx="1300" cy="300" r="6" fill="#fff"><animate attributeName="cy" values="300;275;300" dur="4s" repeatCount="indefinite"/></circle></g>
+</svg>
