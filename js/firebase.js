@@ -1,0 +1,3 @@
+// Firebase Web configuration supplied for jethagram-high-school.
+export const firebaseConfig={apiKey:"AIzaSyCBURp-4v4a3ALGiS33fV48c0moTikxQ1U",authDomain:"jethagram-high-school.firebaseapp.com",projectId:"jethagram-high-school",storageBucket:"jethagram-high-school.firebasestorage.app",messagingSenderId:"1040922485791",appId:"1:1040922485791:web:1cb8e6dccc3b766058e12a",measurementId:"G-D50Q0QJ91P"};
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";import{getAuth}from"https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";import{getFirestore}from"https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";export const app=initializeApp(firebaseConfig);export const auth=getAuth(app);export const db=getFirestore(app);
