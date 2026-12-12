@@ -55,11 +55,7 @@ $('studentLoginForm').addEventListener('submit', async event => {
   event.preventDefault();
   $('studentLoginMessage').textContent = 'লগইন হচ্ছে…';
   try {
-    await signInWithEmailAndPassword(
-      auth,
-      $('studentEmail').value.trim(),
-      $('studentPassword').value
-    );
+    await signInWithEmailAndPassword(auth, $('studentEmail').value.trim(), $('studentPassword').value);
   } catch (error) {
     $('studentLoginMessage').textContent = 'লগইন হয়নি: ' + friendlyError(error);
   }
@@ -101,11 +97,7 @@ $('deleteStudentAccount').addEventListener('click', async () => {
     if (user.providerData.some(provider => provider.providerId === 'password')) {
       const password = prompt('নিরাপত্তার জন্য বর্তমান পাসওয়ার্ডটি আবার লিখুন:');
       if (password === null) return;
-
-      await reauthenticateWithCredential(
-        user,
-        EmailAuthProvider.credential(user.email, password)
-      );
+      await reauthenticateWithCredential(user, EmailAuthProvider.credential(user.email, password));
     }
 
     message.textContent = 'অ্যাকাউন্ট ডিলিট হচ্ছে…';
@@ -157,141 +149,46 @@ function applicationPrintHtml(id, data) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ভর্তি আবেদনপত্র</title>
-
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  font-family: 'Hind Siliguri', sans-serif;
-  color: #14243a;
-  margin: 0;
-}
-
-.sheet {
-  width: 210mm;
-  min-height: 297mm;
-  margin: auto;
-  padding: 15mm 16mm;
-}
-
-.school {
-  text-align: center;
-  border-bottom: 3px double #174b7a;
-  padding-bottom: 12px;
-}
-
-.school h1 {
-  font-size: 25px;
-  margin: 0;
-  color: #123e67;
-}
-
-.school p {
-  margin: 2px 0;
-  font-size: 13px;
-}
-
-.doc-title {
-  text-align: center;
-  font-size: 21px;
-  margin: 18px 0;
-  color: #123e67;
-}
-
-.meta {
-  display: flex;
-  justify-content: space-between;
-  font-size: 13px;
-  margin-bottom: 14px;
-}
+*{box-sizing:border-box}
+body{font-family:'Hind Siliguri',sans-serif;color:#14243a;margin:0}
+.sheet{width:210mm;min-height:297mm;margin:auto;padding:15mm 16mm}
+.school{text-align:center;border-bottom:3px double #174b7a;padding-bottom:12px}
+.school h1{font-size:25px;margin:0;color:#123e67}
+.school p{margin:2px 0;font-size:13px}
+.doc-title{text-align:center;font-size:21px;margin:18px 0;color:#123e67}
+.meta{display:flex;justify-content:space-between;font-size:13px;margin-bottom:14px}
 
 /* শিক্ষার্থীর ছবির বক্স */
-.photo-box {
-  width: 35mm;
-  height: 45mm;
-  border: 1.5px solid #333;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  font-size: 13px;
-  color: #555;
-  margin: 10px 0 15px auto;
+.photo-box{
+  width:35mm;
+  height:45mm;
+  border:1.5px solid #333;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  font-size:13px;
+  color:#555;
+  margin:10px 0 15px auto;
 }
 
-.details {
-  width: 100%;
-  border-collapse: collapse;
-}
+.details{width:100%;border-collapse:collapse}
+.details th,.details td{border:1px solid #9eacba;padding:7px 9px;text-align:left;font-size:14px;vertical-align:top}
+.details th{width:34%;background:#f1f5f9}
+.note{font-size:12px;color:#536273;margin-top:12px}
+.signatures{display:flex;justify-content:space-between;margin-top:65px}
+.signatures div{width:38%;border-top:1px solid #334155;text-align:center;padding-top:7px;font-size:13px}
+.actions{text-align:center;margin:16px}
+.actions button{padding:9px 22px;border:0;border-radius:6px;background:#174b7a;color:white;font:600 15px 'Hind Siliguri';cursor:pointer}
 
-.details th,
-.details td {
-  border: 1px solid #9eacba;
-  padding: 7px 9px;
-  text-align: left;
-  font-size: 14px;
-  vertical-align: top;
-}
+@page{size:A4;margin:0}
 
-.details th {
-  width: 34%;
-  background: #f1f5f9;
-}
-
-.note {
-  font-size: 12px;
-  color: #536273;
-  margin-top: 12px;
-}
-
-.signatures {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 65px;
-}
-
-.signatures div {
-  width: 38%;
-  border-top: 1px solid #334155;
-  text-align: center;
-  padding-top: 7px;
-  font-size: 13px;
-}
-
-.actions {
-  text-align: center;
-  margin: 16px;
-}
-
-.actions button {
-  padding: 9px 22px;
-  border: 0;
-  border-radius: 6px;
-  background: #174b7a;
-  color: white;
-  font: 600 15px 'Hind Siliguri';
-  cursor: pointer;
-}
-
-@page {
-  size: A4;
-  margin: 0;
-}
-
-@media print {
-  .actions {
-    display: none;
-  }
-
-  .sheet {
-    margin: 0;
-    padding: 12mm 14mm;
-    min-height: 0;
-  }
+@media print{
+  .actions{display:none}
+  .sheet{margin:0;padding:12mm 14mm;min-height:0}
 }
 </style>
 </head>
@@ -299,44 +196,43 @@ body {
 <body>
 <main class="sheet">
 
-  <header class="school">
-    <h1>জেঠাগ্রাম উচ্চ বিদ্যালয়</h1>
-    <p>Jethagram High School</p>
-    <p>জেঠাগ্রাম, নাসিরনগর, ব্রাহ্মণবাড়িয়া, বাংলাদেশ</p>
-  </header>
+<header class="school">
+<h1>জেঠাগ্রাম উচ্চ বিদ্যালয়</h1>
+<p>Jethagram High School</p>
+<p>জেঠাগ্রাম, নাসিরনগর, ব্রাহ্মণবাড়িয়া, বাংলাদেশ</p>
+</header>
 
-  <h2 class="doc-title">ভর্তি আবেদনপত্র</h2>
+<h2 class="doc-title">ভর্তি আবেদনপত্র</h2>
 
-  <div class="meta">
-    <span>আবেদন নম্বর: ${esc(id)}</span>
-    <span>আবেদনের তারিখ: ${esc(dateText)}</span>
-  </div>
+<div class="meta">
+<span>আবেদন নম্বর: ${esc(id)}</span>
+<span>আবেদনের তারিখ: ${esc(dateText)}</span>
+</div>
 
-  <div class="photo-box">
-    শিক্ষার্থীর ছবি<br>
-    ৩৫ × ৪৫ মিমি
-  </div>
+<div class="photo-box">
+শিক্ষার্থীর ছবি<br>
+৩৫ × ৪৫ মিমি
+</div>
 
-  <table class="details">
-    ${rows}
-  </table>
+<table class="details">
+${rows}
+</table>
 
-  <p class="note">
-    শিক্ষার্থীর ছবি আপাতত পরে বিদ্যালয়ে জমা দিতে হবে।
-    প্রদত্ত তথ্য যাচাই করে বিদ্যালয় কর্তৃপক্ষ আবেদন নিষ্পত্তি করবে।
-  </p>
+<p class="note">
+শিক্ষার্থীর ছবি আপাতত পরে বিদ্যালয়ে জমা দিতে হবে।
+প্রদত্ত তথ্য যাচাই করে বিদ্যালয় কর্তৃপক্ষ আবেদন নিষ্পত্তি করবে।
+</p>
 
-  <div class="signatures">
-    <div>অভিভাবকের স্বাক্ষর</div>
-    <div>বিদ্যালয় কর্তৃপক্ষের স্বাক্ষর</div>
-  </div>
+<div class="signatures">
+<div>অভিভাবকের স্বাক্ষর</div>
+<div>বিদ্যালয় কর্তৃপক্ষের স্বাক্ষর</div>
+</div>
 
 </main>
 
 <div class="actions">
-  <button onclick="window.print()">প্রিন্ট করুন / PDF সংরক্ষণ</button>
+<button onclick="window.print()">প্রিন্ট করুন / PDF সংরক্ষণ</button>
 </div>
-
 </body>
 </html>`;
 }
