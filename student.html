@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Student Portal | Jethagram High School</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="portal-body">
+<header class="portal-header">
+  <a class="brand" href="index.html"><span class="brand-mark">JH</span><span><b>জেঠাগ্রাম উচ্চ বিদ্যালয়</b><small>STUDENT PORTAL</small></span></a>
+  <a href="index.html">মূল ওয়েবসাইট</a>
+</header>
+<main class="portal-wrap">
+  <section id="studentLogin" class="login-card">
+    <div class="section-heading"><span>STUDENT ACCESS</span><h2 id="authHeading">লগইন করুন</h2><p id="authSubheading">আপনার অ্যাকাউন্টে প্রবেশ করুন</p></div>
+    <form id="studentLoginForm">
+      <label>ই-মেইল<input id="studentEmail" type="email" autocomplete="email" required></label>
+      <label>পাসওয়ার্ড<input id="studentPassword" type="password" autocomplete="current-password" required></label>
+      <button class="btn btn-primary full" type="submit">লগইন</button>
+    </form>
+    <form id="studentRegisterForm" class="hidden">
+      <label>আপনার নাম<input id="registerName" type="text" autocomplete="name" required></label>
+      <label>ই-মেইল<input id="registerEmail" type="email" autocomplete="email" required></label>
+      <label>পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)<input id="registerPassword" type="password" minlength="6" autocomplete="new-password" required></label>
+      <label>পাসওয়ার্ড আবার লিখুন<input id="registerPasswordConfirm" type="password" minlength="6" autocomplete="new-password" required></label>
+      <button class="btn btn-primary full" type="submit">নতুন অ্যাকাউন্ট তৈরি করুন</button>
+    </form>
+    <p id="studentLoginMessage" class="form-message" role="status" aria-live="polite"></p>
+    <p id="authSwitchText" style="text-align:center;margin:16px 0 0">নতুন অ্যাকাউন্ট নেই? <button type="button" id="showRegister" class="text-link" style="border:0;background:none;font:inherit;cursor:pointer">Create New Account</button></p>
+    <p id="backToLoginText" class="hidden" style="text-align:center;margin:16px 0 0">আগে থেকেই অ্যাকাউন্ট আছে? <button type="button" id="showLogin" class="text-link" style="border:0;background:none;font:inherit;cursor:pointer">লগইন করুন</button></p>
+  </section>
+
+  <section id="studentDashboard" class="hidden">
+    <div class="dashboard-title"><div><span class="eyebrow dark">MY SCHOOL ACCOUNT</span><h1>শিক্ষার্থী পোর্টাল</h1><p id="studentName"></p></div><button id="studentLogout" class="btn btn-dark">লগআউট</button></div>
+    <div id="studentInfo" class="student-info-grid"></div>
+    <div class="panel-card" style="border:1px solid #f0caca"><h3>অ্যাকাউন্ট ব্যবস্থাপনা</h3><p class="muted">অ্যাকাউন্ট ডিলিট করলে এই ই-মেইল দিয়ে আর লগইন করা যাবে না। বিদ্যালয়ের জমা থাকা আবেদন/শিক্ষা-রেকর্ড আলাদাভাবে মুছে যাবে না; প্রয়োজন হলে বিদ্যালয় কর্তৃপক্ষের সঙ্গে যোগাযোগ করুন।</p><button id="deleteStudentAccount" class="btn" style="background:#a52a2a;color:white">আমার অ্যাকাউন্ট ডিলিট করুন</button><p id="deleteAccountMessage" class="form-message" role="status"></p></div>
+    <div id="profileNotice" class="panel-card"><h3>আপনার অ্যাকাউন্ট</h3><p class="muted">আপনার অ্যাকাউন্ট সফলভাবে তৈরি হয়েছে। বিদ্যালয়ের ব্যক্তিগত শিক্ষার্থী তথ্য বা ফলাফল দেখতে হলে বিদ্যালয় কর্তৃপক্ষকে আপনার প্রোফাইল যুক্ত করতে হবে।</p></div>
+    <div class="panel-card"><h3>অনলাইন ভর্তি আবেদন</h3><p class="muted">আপনার অ্যাকাউন্ট থেকে আবেদন জমা দিন। শিক্ষার্থীর ছবি আপাতত পরে বিদ্যালয়ে জমা দিতে হবে। NID নম্বরের তথ্য শুধুমাত্র অনুমোদিত কর্তৃপক্ষের জন্য সংরক্ষিত থাকবে।</p><form id="admissionForm" class="form-grid">
+      <label>শিক্ষার্থীর নাম (বাংলা)<input name="nameBn" required></label><label>শিক্ষার্থীর নাম (ইংরেজি)<input name="nameEn" required></label>
+      <label>জন্ম নিবন্ধন নম্বর<input name="birthRegNo" required></label><label>জন্মতারিখ<input name="birthDate" type="date" required></label>
+      <label>পিতার নাম<input name="fatherName" required></label><label>পিতার NID নম্বর<input name="fatherNid" required></label>
+      <label>মাতার নাম<input name="motherName" required></label><label>মাতার NID নম্বর<input name="motherNid" required></label>
+      <label>অভিভাবকের ফোন<input name="phone" required></label><label>ভর্তির শ্রেণি<select name="className" required><option value="">নির্বাচন করুন</option><option>ষষ্ঠ</option><option>সপ্তম</option><option>অষ্টম</option><option>নবম</option><option>দশম</option></select></label>
+      <label>পূর্বের বিদ্যালয়<input name="previousSchool" id="previousSchool"></label><label>পূর্বের শ্রেণি<input name="previousClass" id="previousClass"></label><label>পূর্বের রোল<input name="previousRoll"></label><label>পূর্বের ফলাফল<input name="previousResult"></label>
+      <label class="wide">বর্তমান ও স্থায়ী ঠিকানা<textarea name="address" rows="2" required></textarea></label>
+      <p class="muted wide">শ্রেণি ৬-এর আবেদনে পূর্বের বিদ্যালয় ও শ্রেণি বাধ্যতামূলক। ছবি আপাতত অনলাইনে আপলোড করতে হবে না।</p>
+      <button class="btn btn-primary" type="submit">আবেদন জমা দিন</button><p id="admissionMessage" class="form-message wide" role="status"></p>
+    </form><div><h4>আমার আবেদনসমূহ</h4><div id="myAdmissions">আবেদন লোড হচ্ছে…</div></div></div>
+    <div class="panel-card"><h3>আমার ফলাফল</h3><div id="studentResults">ফলাফল লোড হচ্ছে…</div></div><div class="panel-card"><h3>উপস্থিতির তথ্য</h3><div id="studentAttendance">তথ্য লোড হচ্ছে…</div></div><div class="panel-card"><h3>ক্লাস রুটিন</h3><div id="studentRoutines">রুটিন লোড হচ্ছে…</div></div><div class="panel-card"><h3>সাম্প্রতিক নোটিশ</h3><div id="studentNotices">নোটিশ লোড হচ্ছে…</div></div>
+  </section>
+</main>
+<script type="module" src="js/student.js"></script>
+</body></html>
