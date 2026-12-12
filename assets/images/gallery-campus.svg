@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 800" role="img" aria-labelledby="t d">
+<title id="t">বিদ্যালয় প্রাঙ্গণ</title><desc id="d">Illustrated green school campus</desc>
+<defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#bfe8ff"/><stop offset="1" stop-color="#f5fbff"/></linearGradient></defs>
+<rect width="1400" height="800" fill="url(#bg)"/>
+<g>
+        <path d="M0 570 Q220 500 450 570 T900 565 T1400 550 V800H0Z" fill="#82c98a"/>
+        <path d="M700 800 L650 500 L750 500 L900 800Z" fill="#e8d6ad"/>
+        <rect x="390" y="300" width="620" height="310" rx="12" fill="#fff1d5" stroke="#d3bd91" stroke-width="9"/>
+        <path d="M340 315L700 150L1060 315Z" fill="#28649a" stroke="#17466f" stroke-width="9"/>
+        <g fill="#a8def8" stroke="#28649a" stroke-width="9"><rect x="445" y="370" width="115" height="105"/><rect x="625" y="370" width="115" height="105"/><rect x="805" y="370" width="115" height="105"/></g>
+        <g fill="#3c9b67"><circle cx="180" cy="400" r="95"/><circle cx="1200" cy="420" r="105"/></g><g stroke="#805b3a" stroke-width="25"><path d="M180 490V640M1200 520V650"/></g>
+        <g fill="#fff"><ellipse cx="250" cy="150" rx="72" ry="23"/><circle cx="230" cy="135" r="34"/><circle cx="275" cy="130" r="39"/></g>
+        <g fill="#fff" opacity=".9"><circle cx="1080" cy="170" r="5"><animate attributeName="cy" values="170;150;170" dur="3s" repeatCount="indefinite"/></circle><circle cx="1120" cy="205" r="4"><animate attributeName="cy" values="205;185;205" dur="4s" repeatCount="indefinite"/></circle></g>
+        </g>
+<g fill="#fff" opacity=".95" font-family="Arial,sans-serif" text-anchor="middle">
+<rect x="360" y="710" width="680" height="58" rx="20" fill="#123e67" opacity=".88"/>
+<text x="700" y="748" font-size="26" font-weight="bold">বিদ্যালয় প্রাঙ্গণ</text>
+</g>
+<g opacity=".7"><circle cx="90" cy="250" r="5" fill="#fff"><animate attributeName="cy" values="250;225;250" dur="3s" repeatCount="indefinite"/></circle><circle cx="1300" cy="300" r="6" fill="#fff"><animate attributeName="cy" values="300;275;300" dur="4s" repeatCount="indefinite"/></circle></g>
+</svg>
