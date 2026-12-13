@@ -1,4 +1,4 @@
-const PLACEHOLDER = "assets/images/hero-1school.jpeg";
+const PLACEHOLDER = "assets/MP4/hero-school.MP4";
 
 export const SCHOOL_IMAGES = {
   // ওয়েবসাইটের প্রধান ছবি
